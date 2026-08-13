@@ -1,0 +1,5 @@
+Command 'ls' is available in the following places
+ * /bin/ls
+ * /usr/bin/ls
+The command could not be located because '/usr/bin:/bin' is not included in the PATH environment variable.
+ls: command not found
