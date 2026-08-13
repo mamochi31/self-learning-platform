@@ -1,0 +1,1 @@
+ls: cannot access '/mnt/c/Windows/System32/ls.exe': No such file or directory
