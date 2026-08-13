@@ -68,6 +68,7 @@
    ```bash
    docker compose up -d
    ```
+   ※Docker Desktopが起動していること。
 
 4. **マイグレーションと型定義の生成**:
    ```bash
