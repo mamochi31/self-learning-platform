@@ -1,4 +1,5 @@
 import "./globals.css";
+import { AuthProvider, AuthSessionNav } from "../features/auth";
 import { AppShell } from "../shared/components/layout/app-shell";
 
 export default function RootLayout({
@@ -9,7 +10,9 @@ export default function RootLayout({
   return (
     <html lang="ja">
       <body>
-        <AppShell>{children}</AppShell>
+        <AuthProvider>
+          <AppShell actions={<AuthSessionNav />}>{children}</AppShell>
+        </AuthProvider>
       </body>
     </html>
   );

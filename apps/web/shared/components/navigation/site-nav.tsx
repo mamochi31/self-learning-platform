@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 
 const NAV_ITEMS = [
@@ -6,7 +7,11 @@ const NAV_ITEMS = [
   { href: "/books", label: "書籍" },
 ] as const;
 
-export function SiteNav() {
+type SiteNavProps = {
+  actions?: ReactNode;
+};
+
+export function SiteNav({ actions }: SiteNavProps) {
   return (
     <nav
       aria-label="メイン"
@@ -24,6 +29,7 @@ export function SiteNav() {
           </li>
         ))}
       </ul>
+      {actions ? <ul className="ml-auto flex gap-6">{actions}</ul> : null}
     </nav>
   );
 }
