@@ -9,10 +9,9 @@
     "start": "next start",
     "lint": "eslint --max-warnings 0",
     "check-types": "next typegen && tsc --noEmit",
-    "test": "node --experimental-strip-types --test app/books/lib/filter-books-by-title.test.ts"
+    "test": "node --experimental-strip-types --test 'app/**/*.test.ts' 'features/**/*.test.ts'"
   },
   "dependencies": {
-    "@repo/ui": "*",
     "next": "16.2.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"

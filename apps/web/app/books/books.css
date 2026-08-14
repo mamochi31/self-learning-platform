@@ -11,7 +11,7 @@
   --books-radius: 0.5rem;
   --books-shadow: 0 1px 2px rgba(28, 42, 51, 0.06);
 
-  min-height: 100vh;
+  min-height: calc(100vh - var(--site-nav-height));
   color: var(--books-ink);
   font-family: var(--font-books-body), "Hiragino Sans", "Noto Sans JP", sans-serif;
   background:
