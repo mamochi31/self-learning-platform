@@ -8,12 +8,13 @@ datasource db {
 }
 
 model User {
-  id       String         @id @default(uuid())
-  email    String         @unique
-  profile  Profile?
-  flows    LearningFlow[]
-  books    Book[]
-  articles Article[]
+  id           String         @id @default(uuid())
+  email        String         @unique
+  passwordHash String?
+  profile      Profile?
+  flows        LearningFlow[]
+  books        Book[]
+  articles     Article[]
 }
 
 model LearningFlow {
