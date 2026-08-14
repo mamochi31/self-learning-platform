@@ -1,1 +1,19 @@
 @import "tailwindcss";
+@source "../features";
+@source "../shared";
+
+:root {
+  --color-bg-page: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-text-primary: #1f2937;
+  --color-text-muted: #4b5563;
+  --color-border: #d1d5db;
+  --color-accent: #2563eb;
+  --site-nav-height: 3.5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+}
