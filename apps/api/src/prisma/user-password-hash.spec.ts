@@ -1,9 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import type { User } from '@repo/database';
 import { Prisma } from '@repo/database';
 
 const PASSWORD_HASH_FIELD = 'passwordHash';
+const PASSWORD_HASH_TYPE_TOKEN = 'String?';
 const PLAINTEXT_PASSWORD_FIELD = 'password';
 const USER_MODEL_NAME = 'User';
 const SCHEMA_PRISMA_FILE_NAME = 'schema.prisma';
@@ -63,6 +63,31 @@ function extractFieldNames(modelBlock: string): string[] {
     }
   }
   return names;
+}
+
+function extractFieldTypeToken(modelBlock: string, fieldName: string): string {
+  const bodyStart = modelBlock.indexOf('{');
+  const bodyEnd = modelBlock.lastIndexOf('}');
+  if (bodyStart < 0 || bodyEnd < 0) {
+    throw new Error('User model block is missing braces');
+  }
+
+  const typeTokenPattern = new RegExp(
+    `^${fieldName}\\s+([A-Za-z_][A-Za-z0-9_]*\\??)(?:\\s|$)`,
+  );
+  const body = modelBlock.slice(bodyStart + 1, bodyEnd);
+  for (const line of body.split('\n')) {
+    const trimmed = line.trim();
+    if (trimmed === '' || trimmed.startsWith('//') || trimmed.startsWith('@@')) {
+      continue;
+    }
+    const match = typeTokenPattern.exec(trimmed);
+    if (match) {
+      return match[1];
+    }
+  }
+
+  throw new Error(`User model is missing a type token for ${fieldName}`);
 }
 
 function stripSqlLineComments(sql: string): string {
@@ -197,14 +222,18 @@ describe('User.passwordHash schema contract', () => {
   });
 
   it('should type User.passwordHash as nullable after Prisma Client generate', () => {
-    // Given: generated Prisma Client User type
-    const passwordHash: User['passwordHash'] = null;
-
-    // When: null is assigned to passwordHash
+    // Given: the Prisma schema file and generated Prisma Client scalar fields
+    const schema = readFileSync(SCHEMA_PRISMA_PATH, 'utf8');
     const scalarFields = Prisma.UserScalarFieldEnum;
 
-    // Then: the field is present and accepts null
+    // When: the User.passwordHash type token is extracted from the schema
+    const passwordHashTypeToken = extractFieldTypeToken(
+      extractModelBlock(schema, USER_MODEL_NAME),
+      PASSWORD_HASH_FIELD,
+    );
+
+    // Then: the type token is exactly String? and the scalar field exists
+    expect(passwordHashTypeToken).toBe(PASSWORD_HASH_TYPE_TOKEN);
     expect(scalarFields[PASSWORD_HASH_FIELD]).toBe(PASSWORD_HASH_FIELD);
-    expect(passwordHash).toBeNull();
   });
 });
